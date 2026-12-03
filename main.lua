@@ -737,6 +737,7 @@ function UnderlineWidget:init() self.dimen = Geom:new{ w = self.width, h = self.
 function UnderlineWidget:paintTo(bb, x, y)
     bb:paintRect(x, y + self.height - Size.line.medium, self.width, Size.line.medium, BlitBuffer.COLOR_BLACK)
 end
+
 local NoteItemWidget = InputContainer:extend{ width = nil, note = nil, show_parent = nil, is_last = false, is_preview = false, disable_tap = false, skip_title = false, skip_info = false }
 -- Search without capitals in every language, as KOReader's own search does (Utf8Proc folds
 -- "Élan" to "élan", "ÜBER" to "über"); string.lower only knows A-Z. Kept per text.
@@ -876,6 +877,7 @@ local function getNoteFaces()
     local content_face = getFaceOr(content_font ~= "" and content_font or SERIF_FONT, content_size, "cfont")
     return title_face, info_face, content_face
 end
+local title_face, info_face, content_face = getNoteFaces()
 
 -- Font of the author name in the book header: its own font / size when set, otherwise exactly the
 -- info face (what the author always used).
@@ -1276,7 +1278,6 @@ function NoteItemWidget:init()
     local note_wrapper = NoteWrapper:new(self.note)
     local title_text = NoteItemWidget.titleText(self.note.book_title or _("Unknown book"))
 
-    local title_face, info_face, content_face = getNoteFaces()
     local header_widget
     if not self.skip_title then
         -- Book header: title left, author right (in capitals), thin line underneath
